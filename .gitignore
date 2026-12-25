@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Environment & Secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+cookies.txt
+*.cookie
+*.cookies
+
+# Local Database & Sessions
+db.json
+db.json.tmp
+sessions/
+*.db
+*.sqlite3
+server_god_clan.db
+
+# Ad-hoc local test scripts containing test credentials
+test_*.py
+
+# Logs & Temp
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
