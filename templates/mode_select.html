@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👑 SERVER GOD CLAN PANEL | Automation Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07010a;
+      --card-bg: rgba(20, 7, 30, 0.8);
+      --primary: #ff0055;
+      --primary-hover: #ff2a73;
+      --secondary: #00ffcc;
+      --gold: #facc15;
+      --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 10%, rgba(255, 0, 85, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(0, 136, 204, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(37, 211, 102, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #07010a 0%, #170624 50%, #06010b 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-nav {
+      background: rgba(14, 4, 22, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clan-crest {
+      font-size: 26px;
+      filter: drop-shadow(0 0 12px rgba(255, 0, 85, 0.8));
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .user-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .role-owner {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+
+    .role-user {
+      background: rgba(0, 255, 204, 0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 255, 204, 0.4);
+    }
+
+    .session-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      max-width: 1250px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .hero-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      background: rgba(255, 0, 85, 0.15);
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 35px rgba(255, 0, 85, 0.5), inset 0 0 20px rgba(255, 0, 85, 0.25);
+      margin-bottom: 20px;
+      font-size: 40px;
+      animation: crestPulse 3s ease infinite;
+    }
+
+    @keyframes crestPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 0, 85, 0.4); }
+      50% { transform: scale(1.06); box-shadow: 0 0 50px rgba(255, 0, 85, 0.8); }
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 640px);
+      justify-content: center;
+      gap: 26px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .platform-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 34px 28px;
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .platform-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* 1. INSTAGRAM CARD */
+    .card-instagram {
+      border-color: rgba(225, 48, 108, 0.35);
+    }
+    .card-instagram:hover {
+      border-color: #e1306c;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(225, 48, 108, 0.35);
+    }
+    .card-instagram::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--ig-gradient);
+    }
+
+    .platform-logo-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo-ig {
+      background: var(--ig-gradient);
+    }
+
+    .logo-tg {
+      background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+    }
+
+    .logo-wp {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    }
+
+    .platform-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .platform-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .action-button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-platform {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      transition: all 0.25s;
+    }
+
+    .btn-platform:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateX(4px);
+    }
+
+    .btn-ig-primary {
+      background: linear-gradient(135deg, #e1306c 0%, #c13584 100%);
+      border: none;
+    }
+    .btn-ig-primary:hover {
+      background: linear-gradient(135deg, #f73a7d 0%, #d43b92 100%);
+      box-shadow: 0 6px 20px rgba(225, 48, 108, 0.4);
+    }
+
+    .btn-tg-primary {
+      background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+      border: none;
+    }
+    .btn-tg-primary:hover {
+      background: linear-gradient(135deg, #0099e6 0%, #0077b3 100%);
+      box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+    }
+
+    .btn-wp-primary {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      border: none;
+      color: #000000;
+      font-weight: 800;
+    }
+    .btn-wp-primary:hover {
+      background: linear-gradient(135deg, #2ee872 0%, #16a392 100%);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Owner Special Banner */
+    .owner-banner {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .card-owner-banner {
+      background: linear-gradient(135deg, rgba(35, 15, 50, 0.9) 0%, rgba(20, 8, 30, 0.9) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 20px;
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      text-decoration: none;
+      color: #ffffff;
+      transition: all 0.3s;
+    }
+
+    .card-owner-banner:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(250, 204, 21, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .nav-brand {
+        justify-content: space-between;
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+      .user-meta-bar {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 6px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .user-meta-bar::-webkit-scrollbar { display: none; }
+      .role-badge, .btn-logout, .session-timer {
+        padding: 7px 12px;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .hero-banner {
+        margin-bottom: 24px;
+      }
+      .hero-logo-box {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .hero-sub {
+        font-size: 13px;
+      }
+      .platform-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .platform-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+      .card-owner-banner {
+        padding: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="clan-crest">👑</span>
+      <div class="brand-title">SERVER GOD CLAN <span>PANEL</span></div>
+    </div>
+
+    <div class="user-meta-bar">
+      <a href="/mode" class="btn-logout" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.15);">🎛️ MODES</a>
+      <a href="/gc_creator" class="btn-logout" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:#38bdf8;">🎯 SINGLE GC</a>
+      <a href="/multi_gc" class="btn-logout" style="background:rgba(168,85,247,0.15);color:#c084fc;border-color:#a855f7;">👑 MULTI GC</a>
+      <a href="/ig_private_api" class="btn-logout" style="background:rgba(0,255,204,0.15);color:#00ffcc;border-color:#00ffcc;">⚡ PRIVATE API</a>
+
+      <span class="role-badge {% if role == 'owner' %}role-owner{% else %}role-user{% endif %}">
+        {% if role == 'owner' %}👑 OWNER{% else %}👤 {{ name }}{% endif %}
+      </span>
+
+      <div class="session-timer" title="Session stays active for 6 hours">
+        <span>⏳</span>
+        <span id="sessionTimerDisplay">06h 00m 00s</span>
+      </div>
+
+      <button class="btn-logout" style="background:rgba(0,255,204,0.15);color:var(--secondary);border-color:var(--secondary);" onclick="openProfileModal()">👤 PROFILE</button>
+
+      {% if role == 'owner' %}
+      <a href="/owner" class="btn-logout" style="background:rgba(250,204,21,0.2);color:var(--gold);border-color:var(--gold);">👑 OWNER HUB</a>
+      {% endif %}
+
+      <a href="/logout" class="btn-logout">🚪 LOGOUT</a>
+    </div>
+  </header>
+
+  <!-- Main Platform Hub -->
+  <main class="main-content">
+    <div class="hero-banner">
+      <div class="hero-logo-box">👑</div>
+      <h1 class="hero-title">SERVER GOD CLAN <span>PANEL</span></h1>
+      <p class="hero-sub">Instagram Automation Command Hub</p>
+    </div>
+
+    <!-- INSTAGRAM PLATFORM CARD -->
+    <div class="platforms-grid">
+
+      <!-- 1. OPTION 1: INSTAGRAM -->
+      <div class="platform-card card-instagram">
+        <div>
+          <div class="platform-logo-box logo-ig">
+            <!-- Instagram SVG Logo -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <h2 class="platform-title">INSTAGRAM</h2>
+          <p class="platform-desc">
+            Full Instagram Playwright suite: Single GC Locker & Multi-GC Master with Automated GC Link Scraping, 2-Text + 1-NC Execution, 35-Line Spacing & Loop Cycles.
+          </p>
+        </div>
+
+        <div class="action-button-group">
+          <a href="/gc_creator" class="btn-platform btn-ig-primary">
+            <span>🎯 Single GC Playwright Locker</span>
+            <span>➜</span>
+          </a>
+          <a href="/multi_gc" class="btn-platform">
+            <span>🔥 Multi-GC Playwright Master</span>
+            <span>➜</span>
+          </a>
+          <a href="/ig_private_api" class="btn-platform" style="background:linear-gradient(135deg,rgba(0,255,204,0.2) 0%,rgba(168,85,247,0.25) 100%);border-color:rgba(0,255,204,0.4);">
+            <span>⚡ Playwright Private API (1-Msg + 50-NC)</span>
+            <span>➜</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OWNER ACCESS BANNER (IF OWNER) -->
+    {% if role == "owner" %}
+    <div class="owner-banner">
+      <a href="/owner" class="card-owner-banner">
+        <div style="display:flex;align-items:center;gap:18px;">
+          <span style="font-size:36px;">👑</span>
+          <div>
+            <h3 style="color:var(--gold);font-size:20px;font-weight:900;">OWNER GLOBAL COMMAND CENTER</h3>
+            <p style="color:#cbd5e1;font-size:13px;">Manage all registered MongoDB users, block/unblock access, monitor live bots & edit clan members.</p>
+          </div>
+        </div>
+        <div style="padding:10px 20px;background:var(--gold);color:#000;font-weight:900;border-radius:10px;">
+          OPEN COMMAND CENTER ➜
+        </div>
+      </a>
+    </div>
+    {% endif %}
+
+    <!-- USER PROFILE MODAL -->
+    <div class="modal-overlay" id="profileModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;">
+      <div style="background:#140722;border:1px solid var(--secondary);border-radius:20px;padding:28px;width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(0,255,204,0.2);">
+        <h3 style="color:var(--secondary);font-size:20px;font-weight:800;margin-bottom:6px;">👤 My Account Profile</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Update your personal details, email login and password.</p>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px;color:var(--secondary);font-weight:700;display:block;margin-bottom:4px;">Full Name</label>
+          <input id="profName" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(10,3,16,0.85);color:#fff;outline:none;" placeholder="Your Name">
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px;color:var(--secondary);font-weight:700;display:block;margin-bottom:4px;">Email Address (Login ID)</label>
+          <input id="profEmail" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(10,3,16,0.85);color:#fff;outline:none;" placeholder="Your Email">
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:12px;color:var(--secondary);font-weight:700;display:block;margin-bottom:4px;">Phone Number</label>
+          <input id="profPhone" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(10,3,16,0.85);color:#fff;outline:none;" placeholder="+91 Phone">
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="font-size:12px;color:var(--secondary);font-weight:700;display:block;margin-bottom:4px;">New Password (Optional)</label>
+          <input id="profPassword" type="password" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(10,3,16,0.85);color:#fff;outline:none;" placeholder="Leave blank to keep unchanged">
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button style="padding:10px 16px;border:none;border-radius:10px;background:rgba(255,255,255,0.15);color:#fff;font-weight:700;cursor:pointer;" onclick="closeProfileModal()">Cancel</button>
+          <button style="padding:10px 22px;border:none;border-radius:10px;background:linear-gradient(135deg, var(--secondary) 0%, #00b386 100%);color:#000;font-weight:800;cursor:pointer;" onclick="submitProfileUpdate()">💾 Save Profile</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    async function openProfileModal() {
+      try {
+        const res = await fetch("/api/user/profile");
+        if (res.ok) {
+          const d = await res.json();
+          document.getElementById("profName").value = d.name || "";
+          document.getElementById("profEmail").value = d.email || "";
+          document.getElementById("profPhone").value = d.phone || "";
+          document.getElementById("profPassword").value = "";
+          document.getElementById("profileModal").style.display = "flex";
+        }
+      } catch (e) {
+        alert("Failed to load profile details: " + e);
+      }
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").style.display = "none";
+    }
+
+    async function submitProfileUpdate() {
+      const name = document.getElementById("profName").value.trim();
+      const email = document.getElementById("profEmail").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      const password = document.getElementById("profPassword").value.trim();
+
+      if (!name || !email) return alert("Name and Email are required!");
+
+      const res = await fetch("/api/user/profile/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.status === "ok") {
+        alert(data.message || "Profile updated successfully!");
+        closeProfileModal();
+        window.location.reload();
+      } else {
+        alert(data.message || "Failed to update profile!");
+      }
+    }
+
+    // Live 6-Hour Session Timer
+    async function syncSessionTimer() {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.ok) {
+          const data = await res.json();
+          let sec = data.remainingSeconds || 21600;
+          const interval = setInterval(() => {
+            sec--;
+            if (sec <= 0) {
+              clearInterval(interval);
+              alert("⏳ Session expired! Redirecting to login...");
+              window.location.href = "/logout";
+            }
+            const hrs = Math.floor(sec / 3600);
+            const mins = Math.floor((sec % 3600) / 60);
+            const secs = sec % 60;
+            const el = document.getElementById("sessionTimerDisplay");
+            if (el) el.textContent = `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+          }, 1000);
+        } else {
+          window.location.href = "/login";
+        }
+      } catch (e) {}
+    }
+    syncSessionTimer();
+  </script>
+</body>
+</html>
