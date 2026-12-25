@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: servergodclan-instagram-panel
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: RENDER
+        value: "true"
+      - key: ENABLE_PLAYWRIGHT
+        value: "false"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: igtgwp_db
+      - key: OWNER_USERNAME
+        value: OWNER
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: SERVER GOD CLAN <onboarding@resend.dev>
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: MASTER_OTP_CODES
+        sync: false

@@ -1,0 +1,133 @@
+{
+  "users": {
+    "p92349017@gmail.com": {
+      "name": "Bhavy keng",
+      "email": "p92349017@gmail.com",
+      "phone": "+919316773324",
+      "password": "bhavy@12",
+      "role": "user",
+      "status": "rejected",
+      "lastOtpVerifiedAt": "2026-09-01 14:33:40.659740",
+      "createdAt": "2026-09-01 14:33:40.659767"
+    },
+    "sariswanner@gmail.com": {
+      "name": "Bhavy keng",
+      "email": "sariswanner@gmail.com",
+      "phone": "+919316773324",
+      "password": "bhavy@12",
+      "role": "user",
+      "status": "active",
+      "lastOtpVerifiedAt": "2026-09-01 14:40:20.507280",
+      "createdAt": "2026-09-01 14:40:20.507292"
+    },
+    "ebuuowns@gmail.com": {
+      "name": "EBUU KENG",
+      "email": "ebuuowns@gmail.com",
+      "phone": "+917654880558",
+      "password": "EBUU@123",
+      "role": "user",
+      "status": "active",
+      "lastOtpVerifiedAt": "2026-09-01 15:07:01.983907",
+      "createdAt": "2026-09-01 15:07:01.983930"
+    }
+  },
+  "members": [
+    "KING",
+    "PRINCE",
+    "RIYA"
+  ],
+  "accounts": {
+    "1": {
+      "uid": "1",
+      "name": "Multi-GC Bot #1 (ASUR#REYAN)",
+      "username": "ASUR#REYAN",
+      "messages": [
+        "COVER KR SLOW SPAMMERS #MADHARCHOD-----/😂                                                  TAILOR WALE KE LARCE SPEED BADHA"
+      ],
+      "renames": [
+        "MADHARCHOD"
+      ],
+      "delay": 2,
+      "cycle_delay": 10,
+      "owner": "ebuuowns@gmail.com",
+      "sessionid": "34919022135:hVweCp97XUBLDS:18:AYjlB-5g-H63JvQfaW4oW3eFWTc402hOQX0xXKKfSTI",
+      "settings": {},
+      "createdAt": "2026-09-01 17:43:51.195939"
+    }
+  },
+  "gc_accounts": {},
+  "tg_accounts": {},
+  "wp_accounts": {
+    "wp_KINGX01": {
+      "uid": "wp_KINGX01",
+      "name": "KINGX01",
+      "owner_jid": "919507325677",
+      "target_numbers": [],
+      "prefix": "+",
+      "delay": 5,
+      "owner": "OWNER",
+      "createdAt": "2026-09-01 14:05:20.739928",
+      "updatedAt": "2026-09-01T19:55:05.303Z"
+    },
+    "wp_KINGX": {
+      "uid": "wp_KINGX",
+      "name": "KINGX",
+      "owner_jid": "191525812211746@lid",
+      "owner": "OWNER",
+      "admin_name": "SERVER GOD CLAN EMPEROR",
+      "system_owner": "SERVER GOD CLAN KING",
+      "prefix": "+",
+      "delay": 5,
+      "target_numbers": [],
+      "createdAt": "2026-08-25 19:19:02.750628",
+      "updatedAt": "2026-09-01T19:55:39.042Z"
+    }
+  },
+  "wp_call_accounts": {
+    "wp_call_Kingx": {
+      "uid": "wp_call_Kingx",
+      "name": "Kingx",
+      "owner_jid": "919507325677",
+      "target_numbers": [],
+      "prefix": "+",
+      "delay": 5,
+      "owner": "OWNER",
+      "createdAt": "2026-09-01 14:24:35.144684"
+    },
+    "wp_call_kingx02": {
+      "uid": "wp_call_kingx02",
+      "name": "kingx02",
+      "owner_jid": "919507325677",
+      "target_numbers": [],
+      "prefix": "+",
+      "delay": 5,
+      "owner": "OWNER",
+      "createdAt": "2026-09-01 15:43:14.381675"
+    }
+  },
+  "ig_private_accounts": {
+    "ig_priv_1": {
+      "uid": "ig_priv_1",
+      "sessionid": "# Netscape HTTP Cookie File\n# https://curl.haxx.se/rfc/cookie_spec.html\n# This is a generated file! Do not edit.\n\n.instagram.com\tTRUE\t/\tTRUE\t1807154167\tdatr\t-KOnaXy-hxt3zWNyMtxa9M8a\n.instagram.com\tTRUE\t/\tTRUE\t1804130167\tig_did\tF6F275ED-F9FB-4A90-8314-E2E49427D134\n.instagram.com\tTRUE\t/\tTRUE\t1807154764\tps_l\t1\n.instagram.com\tTRUE\t/\tTRUE\t1807154764\tps_n\t1\n.instagram.com\tTRUE\t/\tTRUE\t1804176485\tig_nrcb\t1\n.instagram.com\tTRUE\t/\tTRUE\t1807353578\tmid\taaqu7QALAAHg6l1Mla-yFfHmcfxs\n.instagram.com\tTRUE\t/\tTRUE\t1788894217\twd\t1707x811\n.instagram.com\tTRUE\t/\tTRUE\t1788894217\tdpr\t1.125\n.instagram.com\tTRUE\t/\tTRUE\t1822849421\tcsrftoken\tcvaGQlqX6txsxmJYeAUbzhfAwGhqFlT3\n.instagram.com\tTRUE\t/\tTRUE\t1796065421\tds_user_id\t28612253940\n.instagram.com\tTRUE\t/\tTRUE\t1819821908\tsessionid\t28612253940:dCrOwjGHms70sR:23:AYiCd0M737X9C9IHTjgBuffNb5EUCVvQ3UfAvBeXag\n.instagram.com\tTRUE\t/\tTRUE\t0\trur\t\"RVA\\05428612253940\\0541819825422:01ffef20a3ac9bdf467e82e65033c8b3f572d2fa67b305100abefa6d4b096177861909d1\"",
+      "csrftoken": "",
+      "target_name": "hateer",
+      "group_names": [
+        "https://www.instagram.com/direct/t/1600986724953088/"
+      ],
+      "messages": [
+        "CHUD MC"
+      ],
+      "prefix": "KING",
+      "repeat_count": 15,
+      "delay": 2,
+      "owner": "OWNER",
+      "createdAt": "2026-09-01 19:26:10.834302"
+    }
+  },
+  "owner_creds": {
+    "username": "OWNER",
+    "password": "PRINCE@9507325",
+    "name": "SERVERGODCLANKING",
+    "email": "spamkingxl400@gmail.com"
+  }
+}
